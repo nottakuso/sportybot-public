@@ -11,6 +11,9 @@ const tar = require('tar');
 const desktopDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.resolve(desktopDir, '..');
 const resources = path.join(desktopDir, 'resources');
+const puppeteerCache = process.env.PUPPETEER_CACHE_DIR
+  ? path.resolve(process.env.PUPPETEER_CACHE_DIR)
+  : path.join(root, 'backend', '.cache', 'puppeteer');
 const backendFiles = [
   'auth.js', 'betting.js', 'cashout.js', 'control-plane-client.js', 'desktop-capability.js', 'phone-preferences.js',
   'server.js', 'stream-preferences.js', 'package.json', 'package-lock.json'
@@ -29,7 +32,7 @@ await Promise.all(planFiles.map(file => copyRequired(path.join(root, 'backend', 
 await copyRequired(path.join(root, 'backend', 'node_modules'), path.join(resources, 'backend', 'node_modules'));
 await copyRequired(path.join(root, 'frontend', 'dist'), path.join(resources, 'frontend'));
 const browserArchive = path.join(resources, 'backend', 'puppeteer-browser.tgz');
-await tar.c({ gzip: true, cwd: path.join(root, 'backend', '.cache', 'puppeteer'), file: browserArchive }, ['.']);
+await tar.c({ gzip: true, cwd: puppeteerCache, file: browserArchive }, ['.']);
 const digest = createHash('sha256');
 for await (const chunk of createReadStream(browserArchive)) digest.update(chunk);
 await writeFile(`${browserArchive}.sha256`, digest.digest('hex'));

@@ -1,5 +1,6 @@
 const path = require('node:path');
 
+const targetPlatform = process.env.BUILD_PLATFORM || process.platform;
 const signedWindows = process.env.WINDOWS_CERTIFICATE_FILE && process.env.WINDOWS_CERTIFICATE_PASSWORD
   ? { certificateFile: process.env.WINDOWS_CERTIFICATE_FILE, certificatePassword: process.env.WINDOWS_CERTIFICATE_PASSWORD }
   : {};
@@ -17,7 +18,7 @@ module.exports = {
     asar: true,
     appBundleId: 'com.sportybot.desktop',
     executableName: 'SportyBot',
-    icon: path.join(__dirname, 'assets', process.platform === 'win32' ? 'icon.ico' : 'icon.icns'),
+    icon: path.join(__dirname, 'assets', targetPlatform === 'win32' ? 'icon.ico' : 'icon.icns'),
     ignore: [/^\/assets($|\/)/, /^\/resources($|\/)/, /^\/out($|\/)/, /^\/scripts($|\/)/, /^\/app-config\.example\.json$/],
     extraResource: [
       path.join(__dirname, 'resources', 'backend'),
