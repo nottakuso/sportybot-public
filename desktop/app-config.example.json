@@ -1,0 +1,9 @@
+{
+  "controlPlaneUrl": "https://sportybot-control-plane.onrender.com",
+  "firebase": {
+    "projectId": "your-firebase-project",
+    "apiKey": "your-firebase-web-api-key",
+    "authDomain": "your-firebase-project.firebaseapp.com",
+    "appId": "your-firebase-web-app-id"
+  }
+}

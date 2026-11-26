@@ -1,0 +1,30 @@
+{
+  "name": "sportybot-desktop",
+  "productName": "SportyBot",
+  "version": "1.0.0",
+  "description": "Desktop workspace for managing live betting phone sessions.",
+  "main": "main.cjs",
+  "author": "SportyBot",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "prepare:resources": "node scripts/prepare-resources.mjs",
+    "start": "npm run prepare:resources && electron-forge start",
+    "package": "npm run prepare:resources && electron-forge package",
+    "make": "npm run prepare:resources && electron-forge make"
+  },
+  "dependencies": {
+    "tar": "7.5.23"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/maker-squirrel": "8.0.1",
+    "@electron-forge/maker-zip": "8.0.1",
+    "electron": "44.11.6"
+  },
+  "overrides": {
+    "@electron/get": {
+      "undici": "7.30.1"
+    }
+  }
+}

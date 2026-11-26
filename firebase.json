@@ -1,0 +1,4 @@
+{
+  "firestore": { "rules": "backend/plans/firestore.rules" },
+  "emulators": { "singleProjectMode": false, "firestore": { "host": "127.0.0.1" } }
+}
